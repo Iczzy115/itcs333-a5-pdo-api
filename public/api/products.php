@@ -142,5 +142,6 @@ if($method === "DELETE"){
     exit;
 }
 
+
 http_response_code(501);
 echo json_encode(['error' => 'not implemented']);
