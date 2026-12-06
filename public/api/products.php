@@ -106,7 +106,7 @@ if($method === "PUT"){
         exit;
     }
 
-    $stmt -> prepare("UPDATE products SET name =?, price = ?, stock = ? WHERE id = ?");
+    $stmt = $pod -> prepare("UPDATE products SET name =?, price = ?, stock = ? WHERE id = ?");
     $stmt -> execute([trim($name), (float) $price, (int) $stock, $id]);
     if($stmt -> rowCount() === 0){
         $check = $pdo -> prepare("SELECT id FROM products WHERE id = ?");
